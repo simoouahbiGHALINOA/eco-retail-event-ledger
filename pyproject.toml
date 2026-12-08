@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eco-retail-event-ledger"
+version = "1.0.0"
+description = "A durable event-ledger service using append-only records and deterministic integrity verification."
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["ruff>=0.11"]
+
+[project.scripts]
+eco-retail-event-ledger = "eco_retail_event_ledger.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
