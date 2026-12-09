@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "eco-retail-event-ledger"
 version = "1.0.0"
-description = "A durable event-ledger service using append-only records and deterministic integrity verification."
+description = "Offline retail stock and sale event ledger with hash-linked provenance."
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
