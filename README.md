@@ -55,13 +55,13 @@ for related projects and shared tooling.
 </div>
 
 <!-- ECO-SYS PROFILE START -->
-## 🛍️ 🛒 📜 📒 🧰 🍓 🐌 Retail Event Ledger
+## 🛍️ Retail Event Ledger
 
-**About:** SQLite-backed retail stock and sale event provenance with tamper verification.
+**About 🛒:** SQLite-backed retail stock and sale event 📜 provenance with tamper verification. | ECO-SYS
 
-🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-retail-event-ledger/](https://simoouahbighalinoa.github.io/eco-retail-event-ledger/)
+📒 **Website:** [https://simoouahbighalinoa.github.io/eco-retail-event-ledger/](https://simoouahbighalinoa.github.io/eco-retail-event-ledger/)
 
-💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🍓
 
-✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+🐌 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
