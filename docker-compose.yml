@@ -1,0 +1,10 @@
+services:
+  app:
+    image: python:3.12-slim
+    init: true
+    working_dir: /tmp
+    environment:
+      PYTHONPATH: /workspace/src
+    volumes:
+      - .:/workspace:ro
+    command: ["sh", "-c", "pip install --no-cache-dir /workspace && eco_retail_event_ledger"]
