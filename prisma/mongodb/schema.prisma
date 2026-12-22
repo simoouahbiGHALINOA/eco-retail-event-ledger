@@ -1,0 +1,27 @@
+// SPDX-License-Identifier: MIT
+// ECO-SYS repository-specific MongoDB schema for eco-retail-event-ledger.
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// ECO-SYS repository-specific model for eco-retail-event-ledger.
+model EcosysRetailEventLedgerDomainEvent {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  ecosystemProjectId String
+  streamKey           String
+  sequence            Int
+  eventType           String
+  payload             Json
+  occurredAt          DateTime
+  createdAt          DateTime @default(now())
+
+  @@index([ecosystemProjectId, streamKey, sequence])
+  @@map("eco_retail_event_ledger_domainevents")
+}
