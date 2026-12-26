@@ -7,7 +7,7 @@ import json
 import re
 import sqlite3
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -30,14 +30,14 @@ def _positive_integer(value: object, field: str) -> int:
 
 def _timestamp(value: object) -> str:
     if not isinstance(value, str):
-        raise ValueError("occurred_at must be an ISO-8601 timestamp with a timezone")
+        raise TypeError("occurred_at must be an ISO-8601 timestamp with a timezone")
     try:
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(value)
     except ValueError as error:
         raise ValueError("occurred_at must be an ISO-8601 timestamp with a timezone") from error
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise ValueError("occurred_at must include a timezone")
-    return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+    return parsed.astimezone(UTC).isoformat().replace("+00:00", "Z")
 
 
 def _canonical(payload: dict[str, object]) -> str:
@@ -153,7 +153,7 @@ class EcoRetailEventLedgerStore:
             previous = "0" * 64 if not records else str(records[-1]["digest"])
             encoded = _canonical(payload)
             digest = hashlib.sha256(
-                f"{sequence}\0{previous}\0{encoded}".encode("utf-8")
+                f"{sequence}\0{previous}\0{encoded}".encode()
             ).hexdigest()
             connection.execute(
                 "INSERT INTO events(sequence, payload, digest) VALUES (?, ?, ?)",
@@ -184,7 +184,7 @@ class EcoRetailEventLedgerStore:
             if not isinstance(payload, dict) or _canonical(payload) != encoded:
                 raise ValueError("event payload is not canonical JSON")
             expected_digest = hashlib.sha256(
-                f"{sequence}\0{previous}\0{encoded}".encode("utf-8")
+                f"{sequence}\0{previous}\0{encoded}".encode()
             ).hexdigest()
             if digest != expected_digest:
                 raise ValueError("event digest does not match")
