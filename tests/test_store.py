@@ -65,6 +65,8 @@ class StoreTests(unittest.TestCase):
     def test_invalid_values_and_naive_timestamps_are_rejected(self) -> None:
         with self.assertRaisesRegex(ValueError, "positive integer"):
             self.receive(quantity=True)
+        with self.assertRaises(TypeError):
+            self.receive(occurred_at=123)  # type: ignore[arg-type]
         with self.assertRaisesRegex(ValueError, "include a timezone"):
             self.receive(occurred_at="2026-05-01T10:30:00")
         with self.assertRaisesRegex(ValueError, "non-negative integer"):
@@ -83,12 +85,11 @@ class StoreTests(unittest.TestCase):
 
     def test_tampering_breaks_verification_and_prevents_further_appends(self) -> None:
         self.receive()
-        with closing(sqlite3.connect(self.database)) as connection:
-            with connection:
-                connection.execute(
-                    "UPDATE events SET payload = ? WHERE sequence = 1",
-                    ('{"kind":"stock_received","quantity":900}',),
-                )
+        with closing(sqlite3.connect(self.database)) as connection, connection:
+            connection.execute(
+                "UPDATE events SET payload = ? WHERE sequence = 1",
+                ('{"kind":"stock_received","quantity":900}',),
+            )
 
         self.assertFalse(self.store.verify())
         with self.assertRaises(LedgerIntegrityError):

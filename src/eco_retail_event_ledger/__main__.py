@@ -1,7 +1,7 @@
 """Run a synthetic stock receipt and retail sale."""
 
-from tempfile import TemporaryDirectory
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from . import EcoRetailEventLedgerStore
 
